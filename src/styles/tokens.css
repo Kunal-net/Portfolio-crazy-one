@@ -1,0 +1,68 @@
+/* ==========================================================================
+   KUNAL PORTFOLIO — DESIGN SYSTEM TOKENS
+   Benchmark: refrences/approved-portfolio.png & docs/design.md
+   ========================================================================== */
+
+:root {
+  /* --- Core Palette --- */
+  --color-washi: #F8F1E8;          /* Warm paper main background */
+  --color-parchment: #E6D8CC;      /* Secondary parchment / mist tonal tint */
+  --color-charcoal: #2B2B2B;       /* Primary editorial text & ink lines */
+  --color-ink-black: #111010;      /* Deep ink hills, dark footer, primary CTA */
+  --color-sakura-red: #D56B6B;     /* Accent: punctuation dots, rules, active underline */
+  --color-muted-grey: #77716B;     /* Secondary descriptions, metadata, tag outlines */
+
+  /* --- Semantic Aliases --- */
+  --bg-canvas: var(--color-washi);
+  --bg-surface-secondary: var(--color-parchment);
+  --bg-footer-ink: var(--color-ink-black);
+  --text-primary: var(--color-charcoal);
+  --text-secondary: var(--color-muted-grey);
+  --text-on-dark: var(--color-washi);
+  --accent-primary: var(--color-sakura-red);
+  --border-hairline: rgba(119, 113, 107, 0.35);
+  --border-hairline-subtle: rgba(119, 113, 107, 0.22);
+
+  /* --- Typography Scale (Fluid Desktop-First Editorial Rhythm) --- */
+  --text-hero-display: clamp(3.75rem, 8.2vw, 7.25rem);
+  --text-section-title: clamp(2.35rem, 4.4vw, 3.85rem);
+  --text-project-numeral: clamp(2.5rem, 4.2vw, 3.75rem);
+  --text-project-title: clamp(1.55rem, 2.5vw, 2.2rem);
+  --text-footer-headline: clamp(2rem, 4.2vw, 3.5rem);
+  --text-subheadline: clamp(1.05rem, 1.5vw, 1.35rem);
+  --text-body: clamp(0.95rem, 1.05vw, 1.0625rem);
+  --text-meta: 0.875rem;
+  --text-eyebrow-jp: 0.8125rem;
+  --text-pill: 0.75rem;
+
+  /* --- Line Heights & Tracking --- */
+  --leading-display: 0.96;
+  --leading-heading: 1.08;
+  --leading-body: 1.62;
+  --tracking-display: -0.02em;
+  --tracking-eyebrow: 0.14em;
+
+  /* --- Layout & Section Proportions --- */
+  --container-max: 1360px;
+  --content-max: 1200px;
+  --prose-measure: 36rem;
+  --gutter-x: clamp(1.5rem, 5vw, 5.5rem);
+  --space-section-y: clamp(4.5rem, 9vw, 8.5rem);
+  --space-project-gap: clamp(5rem, 10vw, 9.5rem);
+
+  /* --- Z-Index Architecture (Layered Sumi-e Depth) --- */
+  --z-base: 0;
+  --z-paper-texture: 1;
+  --z-bg-landscape: 10;
+  --z-midground-art: 20;
+  --z-character-halo: 25;
+  --z-character: 30;
+  --z-foreground-art: 35;
+  --z-petals: 38;
+  --z-content: 40;
+  --z-nav: 50;
+
+  /* --- Borders & Radii (Restrained Editorial — No SaaS Cards) --- */
+  --radius-cta: 0.5rem;
+  --radius-pill: 9999px;
+}

@@ -1,0 +1,241 @@
+@import "tailwindcss";
+@import "../styles/tokens.css";
+
+@theme inline {
+  --color-washi: var(--color-washi);
+  --color-parchment: var(--color-parchment);
+  --color-charcoal: var(--color-charcoal);
+  --color-ink-black: var(--color-ink-black);
+  --color-sakura-red: var(--color-sakura-red);
+  --color-muted-grey: var(--color-muted-grey);
+
+  --font-display: var(--font-playfair), Georgia, "Times New Roman", serif;
+  --font-serif: var(--font-newsreader), var(--font-playfair), Georgia, serif;
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-jp: var(--font-noto-serif-jp), "Hiragino Mincho ProN", serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-washi);
+    color: var(--color-charcoal);
+    font-family: var(--font-serif);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  body {
+    min-height: 100dvh;
+    background-color: var(--color-washi);
+    color: var(--color-charcoal);
+    line-height: var(--leading-body);
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: rgba(213, 107, 107, 0.22);
+    color: var(--color-ink-black);
+  }
+
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid var(--color-sakura-red);
+    outline-offset: 3px;
+    border-radius: 3px;
+  }
+}
+
+/* Keyboard-only skip link */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0.75rem;
+  z-index: 100;
+  background-color: var(--color-ink-black);
+  color: var(--color-washi);
+  padding: 0.5rem 0.9rem;
+  border-radius: 0.375rem;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+}
+
+.skip-link:focus {
+  left: 1rem;
+}
+
+/* Subtle seamless washi paper grain across warm light zones */
+.washi-paper-bg {
+  background-color: var(--color-washi);
+  background-image: url("/assets/textures/paper-texture.webp");
+  background-repeat: repeat;
+  background-size: 512px 512px;
+}
+
+/* Ink-wash tonal divider / edge softeners */
+.hairline-rule {
+  height: 1px;
+  background-color: var(--border-hairline);
+}
+
+.sakura-rule {
+  display: inline-block;
+  width: 2.25rem;
+  height: 1px;
+  background-color: var(--color-sakura-red);
+  vertical-align: middle;
+}
+
+/* Pre-paint lock before GSAP mounts synchronously (prevents post-hydration flash) */
+html.anim-pending [data-hero-landscape],
+html.anim-pending [data-hero-halo],
+html.anim-pending [data-hero-character],
+html.anim-pending [data-hero-branch],
+html.anim-pending [data-hero-text],
+html.anim-pending [data-ink-reveal],
+html.anim-pending [data-slash-draw],
+html.anim-pending [data-pill-item] {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* Ink-sweep hover fill for primary CTA (recreates D.A.D. brush sweep) */
+.ink-sweep-cta {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.ink-sweep-cta::before {
+  content: "";
+  position: absolute;
+  inset: -2px -14%;
+  z-index: -1;
+  background: linear-gradient(
+    102deg,
+    transparent 0%,
+    var(--color-sakura-red) 14%,
+    var(--color-sakura-red) 86%,
+    transparent 100%
+  );
+  transform: translateX(-105%);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ink-sweep-cta:hover::before,
+.ink-sweep-cta:focus-visible::before {
+  transform: translateX(0%);
+}
+
+/* Subtle sakura ink underline sweep on editorial links */
+.ink-link-sweep {
+  position: relative;
+}
+
+.ink-link-sweep::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 1px;
+  background-color: var(--color-sakura-red);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ink-link-sweep:hover::after,
+.ink-link-sweep:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* Seamless horizontal sumi-e cloud drift (bidirectional), vertical float & atmospheric breathing */
+@keyframes cloud-drift-left {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes cloud-drift-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0%, 0, 0);
+  }
+}
+
+@keyframes cloud-float-y {
+  0%,
+  100% {
+    transform: translate3d(0, -7px, 0);
+  }
+  50% {
+    transform: translate3d(0, 7px, 0);
+  }
+}
+
+@keyframes cloud-breathe {
+  0%,
+  100% {
+    opacity: 0.78;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.cloud-drift-left {
+  animation-name: cloud-drift-left;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+.cloud-drift-right {
+  animation-name: cloud-drift-right;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+.cloud-float-y {
+  animation-name: cloud-float-y;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+.cloud-breathe-layer {
+  animation-name: cloud-breathe;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cloud-drift-left,
+  .cloud-drift-right,
+  .cloud-float-y,
+  .cloud-breathe-layer {
+    animation: none !important;
+  }
+
+  .ink-sweep-cta::before,
+  .ink-link-sweep::after {
+    transition: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

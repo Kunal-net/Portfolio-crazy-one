@@ -11,3 +11,5 @@ dist/
 build/
 .next/
 DAD-refrence.mov
+*.tsbuildinfo
+next-env.d.ts
