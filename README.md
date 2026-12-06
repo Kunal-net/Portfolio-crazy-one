@@ -1,5 +1,16 @@
 # Kunal's Portfolio
 
+<img width="1709" height="860" alt="image" src="https://github.com/user-attachments/assets/67a94ce0-18ed-4f6c-af04-b1e6311b1024" />
+
+
+
+
+
+
+
+
+
+
 A personal portfolio showcasing my journey in **Artificial Intelligence, Machine Learning, and Software Development**.
 
 The website is inspired by Japanese ink-wash art, combining minimal design, immersive scrolling, and subtle motion to create a distinctive experience.
@@ -30,4 +41,4 @@ The visual direction draws inspiration from [D.A.D.](https://d-a-d.gr/en/), part
 *Designed to showcase projects, experiments, and continuous learning.*
 
 
-https://portfolio-crazy-one.vercel.app/
+
