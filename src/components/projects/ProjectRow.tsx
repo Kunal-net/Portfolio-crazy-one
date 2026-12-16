@@ -122,15 +122,17 @@ export function ProjectRow({ project }: ProjectRowProps) {
             <div
               aria-hidden="true"
               data-parallax="14"
-              className="pointer-events-none absolute -top-14 right-0 z-[var(--z-bg-landscape)] w-[68%] opacity-85 sm:-top-20 sm:right-2 md:w-[66%]"
+              className="pointer-events-none absolute -top-6 right-0 z-[var(--z-bg-landscape)] w-[68%] opacity-85 sm:-top-16 sm:right-2 md:-top-20 md:w-[66%]"
             >
               <div data-ink-reveal>
                 <Image
                   src={project.landscapeAsset.secondarySrc}
                   alt={project.landscapeAsset.secondaryAlt ?? ""}
-                  width={1443}
-                  height={414}
-                  style={{ aspectRatio: "1443 / 414" }}
+                  width={project.landscapeAsset.secondaryWidth ?? 1443}
+                  height={project.landscapeAsset.secondaryHeight ?? 414}
+                  style={{
+                    aspectRatio: `${project.landscapeAsset.secondaryWidth ?? 1443} / ${project.landscapeAsset.secondaryHeight ?? 414}`,
+                  }}
                   className="h-auto w-full select-none object-contain"
                 />
               </div>
@@ -145,9 +147,11 @@ export function ProjectRow({ project }: ProjectRowProps) {
               <Image
                 src={project.landscapeAsset.primarySrc}
                 alt={project.landscapeAsset.primaryAlt}
-                width={1368}
-                height={594}
-                style={{ aspectRatio: "1368 / 594" }}
+                width={project.landscapeAsset.primaryWidth}
+                height={project.landscapeAsset.primaryHeight}
+                style={{
+                  aspectRatio: `${project.landscapeAsset.primaryWidth} / ${project.landscapeAsset.primaryHeight}`,
+                }}
                 className="h-auto w-full select-none object-contain"
               />
             </div>
@@ -192,9 +196,11 @@ export function ProjectRow({ project }: ProjectRowProps) {
               <Image
                 src={project.landscapeAsset.primarySrc}
                 alt={project.landscapeAsset.primaryAlt}
-                width={1101}
-                height={624}
-                style={{ aspectRatio: "1101 / 624" }}
+                width={project.landscapeAsset.primaryWidth}
+                height={project.landscapeAsset.primaryHeight}
+                style={{
+                  aspectRatio: `${project.landscapeAsset.primaryWidth} / ${project.landscapeAsset.primaryHeight}`,
+                }}
                 className="h-auto w-full select-none object-contain"
               />
             </div>

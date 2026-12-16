@@ -73,7 +73,7 @@ export function ProjectsSection() {
           )}
         </div>
 
-        {/* Band 2 & 3: 02 Credit Card Fraud Detection & 03 Spaceship Titanic */}
+        {/* Remaining Projects (02–04) alternating composition */}
         <div className="space-y-16 md:space-y-24">
           {remainingProjects.map((project) => (
             <ProjectRow key={project.slug} project={project} />

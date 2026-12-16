@@ -1,4 +1,4 @@
-export type ProjectNumber = "01" | "02" | "03";
+export type ProjectNumber = "01" | "02" | "03" | "04";
 
 export type ProjectAlignment = "text-left" | "text-right";
 
@@ -20,16 +20,21 @@ export interface ProjectEntry {
   readonly landscapeAsset: {
     readonly primarySrc: string;
     readonly primaryAlt: string;
+    readonly primaryWidth: number;
+    readonly primaryHeight: number;
     readonly secondarySrc?: string;
     readonly secondaryAlt?: string;
+    readonly secondaryWidth?: number;
+    readonly secondaryHeight?: number;
   };
 }
 
 /**
- * Authoritative list of the three portfolio projects in fixed order:
+ * Authoritative list of portfolio projects in fixed order:
  * 01. Axiom Intelligence (GitHub)
  * 02. Credit Card Fraud Detection (Kaggle)
  * 03. Spaceship Titanic (Kaggle)
+ * 04. Predicting Employee Attrition (Kaggle)
  */
 export const PROJECTS: readonly ProjectEntry[] = [
   {
@@ -50,6 +55,8 @@ export const PROJECTS: readonly ProjectEntry[] = [
       primarySrc: "/assets/landscapes/waterfall-cliff.webp",
       primaryAlt:
         "Japanese sumi-e ink-wash cliffside pagoda with cascading waterfall and cherry blossoms",
+      primaryWidth: 1134,
+      primaryHeight: 618,
     },
   },
   {
@@ -71,8 +78,12 @@ export const PROJECTS: readonly ProjectEntry[] = [
       primarySrc: "/assets/landscapes/house-lake.webp",
       primaryAlt:
         "Traditional Japanese lakeside house with pine trees reflected in calm ink-wash water",
+      primaryWidth: 1368,
+      primaryHeight: 594,
       secondarySrc: "/assets/landscapes/mountain-fuji.webp",
       secondaryAlt: "Misty sumi-e illustration of snow-capped Mount Fuji",
+      secondaryWidth: 1443,
+      secondaryHeight: 414,
     },
   },
   {
@@ -94,6 +105,35 @@ export const PROJECTS: readonly ProjectEntry[] = [
       primarySrc: "/assets/landscapes/torii.webp",
       primaryAlt:
         "Traveler silhouette facing a vermilion Torii gate beneath a blossoming cherry tree",
+      primaryWidth: 1101,
+      primaryHeight: 624,
+    },
+  },
+  {
+    number: "04",
+    slug: "predicting-employee-attrition",
+    title: "Predicting Employee Attrition",
+    category: "Machine Learning / Classification",
+    summary:
+      "Predicts employee attrition risk from workplace and demographic features using XGBoost.",
+    verifiedScopeNote:
+      "Kaggle Playground Series S6E12 notebook applying log1p skew transformation, OneHotEncoder, stratified 80/20 split, and tuned XGBClassifier (eval_metric='auc').",
+    contributionScope:
+      "Log-skew feature preprocessing, one-hot encoding & XGBoost classifier pipeline (Kaggle)",
+    technologies: ["Python", "XGBoost", "Scikit-learn", "Pandas"],
+    repositoryUrl: "https://www.kaggle.com/code/fannoob/predicting-employee-attirition",
+    platformName: "Kaggle",
+    openInNewTab: true,
+    alignment: "text-right",
+    landscapeAsset: {
+      primarySrc: "/assets/landscapes/pagoda.webp",
+      primaryAlt: "Traditional Japanese pagoda rising above a misty ink hilltop",
+      primaryWidth: 1194,
+      primaryHeight: 471,
+      secondarySrc: "/assets/landscapes/mountains-ridge.webp",
+      secondaryAlt: "Layered dark sumi-e mountain ridge veiled in rising mist",
+      secondaryWidth: 1338,
+      secondaryHeight: 408,
     },
   },
 ] as const;
