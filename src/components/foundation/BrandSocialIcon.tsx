@@ -1,7 +1,7 @@
-import { Mail } from "lucide-react";
+import { FileText, Mail } from "lucide-react";
 
 interface BrandSocialIconProps {
-  readonly name: "GitHub" | "LinkedIn" | "Email";
+  readonly name: "GitHub" | "LinkedIn" | "Resume" | "Email";
   readonly className?: string;
 }
 
@@ -11,6 +11,10 @@ export function BrandSocialIcon({
 }: BrandSocialIconProps) {
   if (name === "Email") {
     return <Mail className={className} strokeWidth={1.6} aria-hidden="true" />;
+  }
+
+  if (name === "Resume") {
+    return <FileText className={className} strokeWidth={1.6} aria-hidden="true" />;
   }
 
   if (name === "GitHub") {

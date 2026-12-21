@@ -5,11 +5,14 @@ export interface NavItem {
 }
 
 export interface SocialLink {
-  readonly label: "GitHub" | "LinkedIn" | "Email";
+  readonly label: "GitHub" | "LinkedIn" | "Resume" | "Email";
   readonly href: string;
   readonly displayValue: string;
   readonly external: boolean;
 }
+
+export const RESUME_URL =
+  "https://drive.google.com/file/d/1W1yrL6Ll-A1zq4s70jxxlwjKL_ZNtiDx/view?usp=sharing";
 
 export const SITE_IDENTITY = {
   brandWordmark: "KUNAL",
@@ -66,6 +69,12 @@ export const SOCIAL_LINKS: readonly SocialLink[] = [
     label: "LinkedIn",
     href: "https://www.linkedin.com/in/kunal-suryavanshi-7256533ba",
     displayValue: "linkedin.com/in/kunal-suryavanshi-7256533ba",
+    external: true,
+  },
+  {
+    label: "Resume",
+    href: RESUME_URL,
+    displayValue: "Resume (Google Drive)",
     external: true,
   },
   {

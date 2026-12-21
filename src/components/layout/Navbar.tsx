@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Menu, X } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import { BrandSocialIcon } from "@/components/foundation/BrandSocialIcon";
-import { NAV_ITEMS, SITE_IDENTITY, SOCIAL_LINKS } from "@/data/site";
+import { NAV_ITEMS, RESUME_URL, SITE_IDENTITY, SOCIAL_LINKS } from "@/data/site";
 
 export function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -60,6 +60,21 @@ export function Navbar() {
                 </li>
               );
             })}
+            <li>
+              <a
+                href={RESUME_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="ink-link-sweep group inline-flex items-center gap-1 font-[family-name:var(--font-serif)] text-[15px] tracking-[0.01em] text-charcoal transition-colors hover:text-sakura-red"
+              >
+                <span>Resume</span>
+                <ArrowUpRight
+                  className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  strokeWidth={1.6}
+                  aria-hidden="true"
+                />
+              </a>
+            </li>
           </ul>
 
           <div className="ml-2 flex items-center gap-4">
@@ -119,6 +134,18 @@ export function Navbar() {
                 </a>
               </li>
             ))}
+            <li>
+              <a
+                href={RESUME_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setMobileMenuOpen(false)}
+                className="inline-flex items-center gap-1.5 font-[family-name:var(--font-serif)] text-lg text-charcoal transition-colors hover:text-sakura-red"
+              >
+                <span>Resume</span>
+                <ArrowUpRight className="h-4 w-4" strokeWidth={1.6} aria-hidden="true" />
+              </a>
+            </li>
           </ul>
 
           <div className="mt-5 flex items-center gap-5 border-t border-[var(--border-hairline-subtle)] pt-4">

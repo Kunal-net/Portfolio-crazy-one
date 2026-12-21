@@ -1,8 +1,8 @@
 import Image from "next/image";
-import { GraduationCap, MapPin } from "lucide-react";
+import { ArrowUpRight, FileText, GraduationCap, MapPin } from "lucide-react";
 import { CloudLayer } from "@/components/animations/CloudLayer";
 import { SectionContainer } from "@/components/foundation/SectionContainer";
-import { CORE_SKILLS, SITE_IDENTITY } from "@/data/site";
+import { CORE_SKILLS, RESUME_URL, SITE_IDENTITY } from "@/data/site";
 
 export function AboutSection() {
   return (
@@ -91,6 +91,27 @@ export function AboutSection() {
               <p className="font-[family-name:var(--font-serif)] text-[14px] text-charcoal">
                 {SITE_IDENTITY.about.location}
               </p>
+            </div>
+
+            <div className="flex items-center gap-3 text-charcoal/90">
+              <FileText
+                className="h-4 w-4 shrink-0 text-charcoal/80"
+                strokeWidth={1.6}
+                aria-hidden="true"
+              />
+              <a
+                href={RESUME_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="ink-link-sweep group inline-flex items-center gap-1 font-[family-name:var(--font-serif)] text-[14px] text-charcoal transition-colors hover:text-sakura-red"
+              >
+                <span>View Resume</span>
+                <ArrowUpRight
+                  className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  strokeWidth={1.6}
+                  aria-hidden="true"
+                />
+              </a>
             </div>
           </div>
         </div>
