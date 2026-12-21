@@ -12,7 +12,7 @@ export interface SocialLink {
 }
 
 export const RESUME_URL =
-  "https://drive.google.com/file/d/1W1yrL6Ll-A1zq4s70jxxlwjKL_ZNtiDx/view?usp=sharing";
+  "https://drive.google.com/file/d/1DMzIlEwB9piFaI_8MbTUH8LstPsnoIMc/view?usp=sharing";
 
 export const SITE_IDENTITY = {
   brandWordmark: "KUNAL",
